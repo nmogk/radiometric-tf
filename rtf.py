@@ -183,7 +183,7 @@ class RadiometricTransferFunction:
                 present: time of 0 ybp, default 2000(AD)
             """
 
-            self.ybp = ybp
+            self.ybp = ybp.item() if type(ybp) is np.ndarray else ybp
             self.present = present
             self.flood_start_ybp = outer.flood_start_ybp
             self.flood_end_ybp = outer.flood_end_ybp
@@ -227,10 +227,10 @@ class RadiometricTransferFunction:
             day = 1/365.2425
             if  self.max_ybp - self.ybp <= 7 * day:
                 return 'Creation Day {}'.format(int(1+(self.max_ybp - self.ybp)/day))
-            else: # elif self.ybp <= self.flood_start_ybp and self.ybp >= self.flood_end_ybp:
+            elif self.ybp <= self.flood_start_ybp and self.ybp >= self.flood_end_ybp:
                 return 'Flood day {}'.format(int(1+(self.flood_start_ybp - self.ybp)/day))
-            #else:
-            #    return ''
+            else:
+               return ''
 
     def __init__(self, default_set=True, **kwargs):
         '''
@@ -577,6 +577,27 @@ class RadiometricTransferFunction:
     def __repr__(self):
         return 'RadiometricTransferFunction(name={}, tiepoints={}, max_measured_age={}, isotope_system={})'.format(self.name, self.tiepoints, self.max_measured_age, self.isotope_system)
 
+    def chronostrat_scale_invert(self, text=False):
+        """
+        Get calendar dates inverted from the radiometric boundaries of each of the international
+        chronostratigraphic time scale periods.
+
+        Args: 
+            text: set to true to get a text string output
+
+        Returns:
+            Zip of period names and base boundary calendar dates, or if text=True, a text string of the same.
+        """
+
+        dates = [self.invert(t) for t in UCHelper.period_brackets[1:]]
+        res = zip(UCHelper.period_names, dates)
+        if text:
+             header = f'{self.name}\nPeriod        Date\n------        ----\n'
+             lines = (f'{name:13} {" ".join(map(str, d.get_ad_bc()))} {d.get_special()}' for name, d in res)
+             return header + '\n'.join(lines)
+        else:
+            return res
+
     def plot_standard(self, style='ybp'):
         """
         Get standard Flood and Antediluvian period plots with the radiometric transfer function and acceleration factor displayed.
@@ -783,6 +804,7 @@ def __commmand_line_interface__():
     parser.add_argument('-x','--accel', nargs='*', metavar='DATE_YBP', help='Get the acceleration factor for the given dates')
     parser.add_argument('-p', '--plot', default=False, action='store_true', help="Generate standard plots of the transfer function and acceleration factor")
     parser.add_argument('-f', '--format', choices=['am', 'bc', 'ybp'], default='ybp', help='Selects the calendar system used for displaying years. Default YBP (2000)')
+    parser.add_argument('-u', '--uc-dates', default=False, action='store_true', help='Find calendar dates for all Phanerozoic Periods')
     parser.add_argument('-w', default=True, action='store_false', help="Supress untrusted source warning.")
     # parser.add_argument('--verbose', default=False, action='store_true') # As of now, I have nothing to be wordy about
     parser.add_argument('--version', action='version', version='%(prog)s 1.1.0')
@@ -819,6 +841,9 @@ You can supress this message and continue by invoking with the -w option', width
         import matplotlib.pyplot as plt
         cli_rtf.plot_standard(style=args.format)
         plt.show()
+
+    if args.uc_dates:
+        print(cli_rtf.chronostrat_scale_invert(text=True))
 
 if __name__ == '__main__':
     __commmand_line_interface__()
