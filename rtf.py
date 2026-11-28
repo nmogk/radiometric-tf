@@ -10,24 +10,26 @@ class UCHelper:
     is defined, all of the longer units are also defined. Attributes corresponding to units in 
     decreasing significance are eon, era, period, epoch.
 
+    Brackets are from the International Commission on Stratigraphy Chart (Cohen et al. 2025) update 2026/06.
+
     Functions:
         get_brackets: returns a 2-tuple with the UC bounding dates of the enclosing unit.
 
         get_unit: returns the name of the enclosing UC unit
     """
     # Epoch only defined for Cenozoic and Carboniferous
-    epoch_brackets = [0, 11700, 2.58e6, 5.333e6, 23.03e6, 33.9e6, 56e6, 66e6, 298.9e6, 323.2e6, 358.9e6]
+    epoch_brackets = [0, 11700, 2.58e6, 5.333e6, 23.04e6, 33.9e6, 56e6, 66e6, 298.9e6, 323.4e6, 358.86e6]
     epoch_names = ['Holocene', 'Pleistocene', 'Pliocene', 'Miocene', 'Oligocene', 'Eocene', 'Paleocene', None, 'Pennsylvanian', 'Mississippian']
 
     # Periods not defined earlier than Ediacaran
-    period_brackets = [0, 2.58e6, 23.03e6, 66e6, 145e6, 201.3e6, 251.902e6, 298.9e6, 358.9e6, 419.2e6, 443.8e6, 485.4e6, 541e6, 635e6]
+    period_brackets = [0, 2.58e6, 23.04e6, 66e6, 143.1e6, 201.4e6, 251.902e6, 298.9e6, 358.86e6, 419.62e6, 443.1e6, 486.85e6, 538.8e6, 635e6]
     period_names = ['Quaternary', 'Neogene' , 'Paleogene' , 'Cretaceous' , 'Jurassic' , 'Triassic' , 'Permian' , 'Carboniferous' , 'Devonian' , 'Silurian' , 'Ordovician' , 'Cambrian' , 'Ediacaran']
 
     # Eras not defined before Proterozoic
-    era_brackets = [0, 66e6, 251.9e6, 541e6, 1000e6, 1600e6, 2500e6]
+    era_brackets = [0, 66e6, 251.902e6, 538.8e6, 1000e6, 1600e6, 2500e6]
     era_names =['Cenozoic', 'Mesozoic', 'Paleozoic' , 'Neo-proterozoic' , 'Meso-proterozoic' , 'Paleo-proterozoic']
 
-    eon_brackets = [0, 541e6, 2500e6, 4000e6, 4567.3e6]
+    eon_brackets = [0, 538.8e6, 2500e6, 4031e6, 4567e6]
     eon_names = ['Phanerozoic', 'Proterozoic', 'Archean', 'Hadean']
     
     def __init__(self, age):
